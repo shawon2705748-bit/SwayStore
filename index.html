@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="Sway — Discover. Download. Install." />
+  
+  <!-- Mobile App Capability -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <title>Sway — Download any apps mod Apk</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       LOADING SCREEN
+  ═══════════════════════════════════════ -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-logo">
+      <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="56" height="56" rx="16" fill="url(#grad)" />
+        <path d="M14 22L22 34L28 26L34 34L42 22" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6C63FF"/>
+            <stop offset="1" stop-color="#4ECDC4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <p class="loading-tagline">Sway</p>
+    <div class="loading-bar-track"><div class="loading-bar-fill"></div></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       APP SHELL
+  ═══════════════════════════════════════ -->
+  <div id="app" class="app-shell hidden">
+
+    <!-- ───── STICKY HEADER ───── -->
+    <header class="top-bar" id="top-bar">
+      <div class="top-bar-inner">
+
+        <!-- Left: Logo (home) or Back (detail/category) -->
+        <div class="top-bar-left">
+          <button id="back-btn" class="icon-btn hidden" aria-label="Go back">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <a href="#" id="logo-link" class="logo-link" data-page="home">
+            <svg width="28" height="28" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="56" height="56" rx="14" fill="url(#grad2)"/>
+              <path d="M14 22L22 34L28 26L34 34L42 22" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="grad2" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6C63FF"/><stop offset="1" stop-color="#4ECDC4"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="logo-wordmark">Sway</span>
+          </a>
+        </div>
+
+        <!-- Right: Search toggle + notification placeholder -->
+        <div class="top-bar-right">
+          <button id="search-toggle-btn" class="icon-btn" aria-label="Open search">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/><path d="M20 20L16.65 16.65" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Inline Search Bar (slides down) -->
+      <div class="search-bar-wrapper" id="search-bar-wrapper">
+        <div class="search-bar">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/><path d="M20 20L16.65 16.65" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <input type="text" id="search-input" placeholder="Search apps, games, developers…" autocomplete="off" autocorrect="off" spellcheck="false" />
+          <button id="search-clear-btn" class="search-clear hidden" aria-label="Clear search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <!-- Live Suggestions -->
+        <div class="search-suggestions hidden" id="search-suggestions"></div>
+      </div>
+    </header>
+
+    <!-- ───── PAGE CONTAINER ───── -->
+    <main class="page-container" id="page-container">
+
+      <!-- HOME PAGE -->
+      <section class="page active" id="page-home">
+
+        <!-- Featured Apps Carousel -->
+        <div class="section-header">
+          <h2 class="section-title">Featured</h2>
+          <a href="#" class="section-see-all" data-page="category" data-category="featured">See all</a>
+        </div>
+        <div class="featured-carousel-wrap">
+          <div class="featured-carousel" id="featured-carousel">
+            <!-- Populated by home.js -->
+          </div>
+          <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+
+        <!-- Categories Chips -->
+        <div class="section-header">
+          <h2 class="section-title">Categories</h2>
+        </div>
+        <div class="categories-row" id="categories-row">
+          <!-- Populated by home.js -->
+        </div>
+
+        <!-- Trending Apps -->
+        <div class="section-header">
+          <h2 class="section-title">Trending Now</h2>
+          <a href="#" class="section-see-all" data-page="category" data-category="trending">See all</a>
+        </div>
+        <div class="apps-row-scroll" id="trending-row">
+          <!-- Populated by home.js -->
+        </div>
+
+        <!-- Top Downloads -->
+        <div class="section-header">
+          <h2 class="section-title">Top Downloads</h2>
+          <a href="#" class="section-see-all" data-page="category" data-category="top">See all</a>
+        </div>
+        <div class="apps-list" id="top-downloads-list">
+          <!-- Populated by home.js -->
+        </div>
+
+        <!-- Recently Updated -->
+        <div class="section-header">
+          <h2 class="section-title">Recently Updated</h2>
+          <a href="#" class="section-see-all" data-page="category" data-category="updated">See all</a>
+        </div>
+        <div class="apps-row-scroll" id="updated-row">
+          <!-- Populated by home.js -->
+        </div>
+
+        <!-- Latest Apps -->
+        <div class="section-header">
+          <h2 class="section-title">Latest Apps</h2>
+        </div>
+        <div class="apps-grid" id="latest-grid">
+          <!-- Populated by home.js -->
+        </div>
+
+        <div class="page-bottom-space"></div>
+      </section>
+
+      <!-- SEARCH PAGE -->
+      <section class="page" id="page-search">
+        <div class="search-filters" id="search-filters">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="name">Name</button>
+          <button class="filter-chip" data-filter="developer">Developer</button>
+          <button class="filter-chip" data-filter="category">Category</button>
+        </div>
+        <div id="search-results-container">
+          <div class="empty-state" id="search-empty">
+            <div class="empty-icon">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="var(--c-muted)" stroke-width="1.5"/><path d="M20 20L16.65 16.65" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <p class="empty-title">Search for apps</p>
+            <p class="empty-sub">Type a name, developer, or category</p>
+          </div>
+          <div class="apps-list" id="search-results-list"></div>
+        </div>
+        <div class="page-bottom-space"></div>
+      </section>
+
+      <!-- CATEGORY PAGE -->
+      <section class="page" id="page-category">
+        <div class="apps-grid" id="category-grid"></div>
+        <div class="page-bottom-space"></div>
+      </section>
+
+      <!-- APP DETAIL PAGE -->
+      <section class="page" id="page-detail">
+
+        <!-- Hero -->
+        <div class="detail-hero" id="detail-hero">
+          <div class="detail-hero-blur" id="detail-hero-blur"></div>
+          <div class="detail-hero-content">
+            <div class="detail-logo-wrap">
+              <img id="detail-logo" src="" alt="" class="detail-logo" loading="lazy" />
+            </div>
+            <div class="detail-hero-meta">
+              <h1 class="detail-app-name" id="detail-app-name"></h1>
+              <p class="detail-short-desc" id="detail-short-desc"></p>
+              <p class="detail-developer" id="detail-developer"></p>
+              <div class="detail-meta-row">
+                <span class="meta-pill" id="detail-rating">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#FFB800"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                  <span id="detail-rating-val">—</span>
+                </span>
+                <span class="meta-pill" id="detail-downloads-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2v14m-5-5l5 5 5-5" stroke="var(--c-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="var(--c-primary)" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  <span id="detail-downloads-val">—</span>
+                </span>
+                <span class="meta-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="var(--c-primary)" stroke-width="2.2"/><path d="M12 8v8M8 12h8" stroke="var(--c-primary)" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  <span id="detail-size-val">—</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="detail-actions">
+          <button class="btn-primary" id="detail-download-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2v14m-5-5l5 5 5-5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+            Download
+          </button>
+          <button class="btn-secondary" id="detail-versions-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.2"/></svg>
+            Previous Versions
+          </button>
+        </div>
+
+        <!-- Screenshots -->
+        <div class="detail-section">
+          <h3 class="detail-section-title">Screenshots</h3>
+          <div class="screenshots-slider" id="screenshots-slider">
+            <!-- Populated by detail.js -->
+          </div>
+        </div>
+
+        <!-- About -->
+        <div class="detail-section">
+          <h3 class="detail-section-title">About this app</h3>
+          <div class="detail-description" id="detail-description">
+            <p id="detail-desc-text"></p>
+            <button class="read-more-btn" id="read-more-btn">Read more</button>
+          </div>
+        </div>
+
+        <!-- What's New -->
+        <div class="detail-section" id="whats-new-section">
+          <h3 class="detail-section-title">What's New</h3>
+          <p class="detail-whats-new" id="detail-whats-new"></p>
+        </div>
+
+        <!-- App Information -->
+        <div class="detail-section">
+          <h3 class="detail-section-title">App Information</h3>
+          <div class="info-table" id="info-table">
+            <!-- Populated by detail.js -->
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="detail-section">
+          <h3 class="detail-section-title">Reviews</h3>
+          <div id="reviews-container">
+            <!-- Populated by review.js -->
+          </div>
+          <!-- Review Form -->
+          <div class="review-form-card" id="review-form-card">
+            <h4 class="review-form-title">Write a Review</h4>
+            <div class="star-input" id="star-input" role="group" aria-label="Rating">
+              <button class="star-btn" data-val="1" aria-label="1 star">★</button>
+              <button class="star-btn" data-val="2" aria-label="2 stars">★</button>
+              <button class="star-btn" data-val="3" aria-label="3 stars">★</button>
+              <button class="star-btn" data-val="4" aria-label="4 stars">★</button>
+              <button class="star-btn" data-val="5" aria-label="5 stars">★</button>
+            </div>
+            <input type="text" id="review-name" placeholder="Your name (optional)" class="review-input" maxlength="40" />
+            <textarea id="review-text" placeholder="Share your experience…" class="review-textarea" maxlength="400" rows="3"></textarea>
+            <button class="btn-primary review-submit-btn" id="review-submit-btn">Submit Review</button>
+          </div>
+        </div>
+
+        <!-- Related Apps -->
+        <div class="detail-section" id="related-section">
+          <h3 class="detail-section-title">Related Apps</h3>
+          <div class="apps-row-scroll" id="related-row"></div>
+        </div>
+
+        <div class="page-bottom-space"></div>
+      </section>
+
+    </main>
+
+    <!-- ───── BOTTOM NAVIGATION ───── -->
+    <nav class="bottom-nav" id="bottom-nav" role="navigation" aria-label="Main navigation">
+      <button class="nav-item active" data-page="home" aria-label="Home">
+        <span class="nav-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 12L12 3L21 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21V12H15V21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12V21H21V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" data-page="search" aria-label="Search">
+        <span class="nav-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/><path d="M20 20L16.65 16.65" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="nav-label">Search</span>
+      </button>
+      <button class="nav-item" data-page="category" data-category="top" aria-label="Top Apps">
+        <span class="nav-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M18 20V10M12 20V4M6 20V14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="nav-label">Top</span>
+      </button>
+    </nav>
+
+  </div><!-- /#app -->
+
+  <!-- ═══════════════════════════════════════
+       BOTTOM SHEET
+  ═══════════════════════════════════════ -->
+  <div class="bottom-sheet-overlay hidden" id="bottom-sheet-overlay"></div>
+  <div class="bottom-sheet hidden" id="bottom-sheet">
+    <div class="bottom-sheet-handle"></div>
+    <div class="bottom-sheet-header">
+      <h3 class="bottom-sheet-title" id="bottom-sheet-title">Previous Versions</h3>
+      <button class="icon-btn bottom-sheet-close" id="bottom-sheet-close" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="bottom-sheet-body" id="bottom-sheet-body"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       TOAST CONTAINER
+  ═══════════════════════════════════════ -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════
+       LIGHTBOX
+  ═══════════════════════════════════════ -->
+  <div class="lightbox hidden" id="lightbox">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Screenshot" />
+      <button class="lightbox-close icon-btn" id="lightbox-close" aria-label="Close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════ -->
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+  <!-- App scripts -->
+  <script src="firebase.js"></script>
+  <script src="toast.js"></script>
+  <script src="skeleton.js"></script>
+  <script src="card.js"></script>
+  <script src="bottomsheet.js"></script>
+  <script src="review.js"></script>
+  <script src="home.js"></script>
+  <script src="search.js"></script>
+  <script src="detail.js"></script>
+  <script src="category.js"></script>
+  <script src="versions.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
